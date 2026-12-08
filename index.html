@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Web Component: &lt;uni-category-manager /> - a Web Component for intuitive two-tier product category management and drag-and-drop sorting</title>
+<meta name="description" content="uni-category-manager is a self-contained, standards-based Web Component designed to streamline two-tier category management for product organization. Built in alignment with the Uniopen Design Language, it provides an intuitive modal interface for creating, renaming, deleting, and reordering main and sub-categories—complete with native drag-and-drop sorting, edge auto-scrolling, and built-in RESTful API synchronization while enforcing item-assignment constraints out of the box." />
+<script type="module" src="mjs/wc-uni-category-manager.js"></script>
+<script type="module" src="https://unpkg.com/uni-toasts/mjs/wc-uni-toasts.js"></script>
+<link rel="stylesheet" href="https://blog.lalacube.com/mei/css/wc-base.css">
+<link rel="stylesheet" href="https://blog.lalacube.com/mei/css/layers/buttons.css">
+<link rel="stylesheet" href="https://blog.lalacube.com/mei/css/layers/defaults.css">
+<style>
+#hd,#ft{display:none;}
+body{position:relative;inline-size:100vw;block-size:100vh;margin:0;}
+
+.wrap {
+  inline-size: 100%;
+  max-inline-size: min(800px, calc(100% - 2em));
+  box-sizing: border-box;
+}
+
+.demo-wrap {
+  --background-color: rgba(253 247 255);
+
+  position: relative;
+  inline-size: 100%;
+  block-size: 180px;
+  background-color: var(--background-color);
+  box-sizing: border-box;
+  border-radius: 2em;
+  display: grid;
+  place-content: center;
+
+  @media (prefers-color-scheme: dark) {
+    --background-color: rgba(29 27 32);
+  }
+}
+
+.buttons[data-type='secondary1'] {
+
+  white-space: nowrap;
+
+  @media (prefers-color-scheme: dark) {
+    --default-text-color: rgba(75 168 248);
+  }
+}
+
+uni-category-manager {
+  --uni-category-manager-form-title-add: '新增分類名稱';
+  --uni-category-manager-form-title-edit: '編輯分類名稱';
+  --uni-category-manager-delete-content: '確定刪除分類嗎？';
+  --uni-category-manager-dialog-button-confirm: '確定';
+  --uni-category-manager-dialog-button-cancel: '取消';
+  --uni-category-manager-add-main-category: '新增主分類';
+  --uni-category-manager-add-sub-category: '新增子分類';
+
+  --uni-category-manager-sub-content-normal: '分類列表';
+  --uni-category-manager-sub-content-sort: '拖曳排序，子分類僅能在同層移動';
+  --uni-category-manager-sub-content-action-normal: '調整排序';
+  --uni-category-manager-sub-content-action-sort: '結束排序';
+}
+</style>
+</head>
+
+<body class="flex-center">
+<div class="wrap">
+  <div class="demo-wrap">
+    <button
+      type="button"
+      class="buttons"
+      data-type="secondary1"
+      data-size="large"
+    >
+      SUMMON DIALOG
+    </button>
+  </div>
+
+  <uni-category-manager>
+    <script type="application/json">
+      {
+        "categories": [
+          {
+            "id": "10001",
+            "title": "new! [ 新品上架 ] 秋冬新品特價單件9折，買三件 88 折",
+            "actions": {
+              "add": true,
+              "edit": true,
+              "delete": true
+            },
+            "subCategories": [
+              {
+                "id": "10001-1",
+                "title": "全商品兩件 88 折",
+                "actions": {
+                  "edit": true,
+                  "delete": true
+                }
+              },
+              {
+                "id": "10001-2",
+                "title": "全商品兩件 77 折",
+                "actions": {
+                  "edit": true,
+                  "delete": true
+                }
+              },
+              {
+                "id": "10001-3",
+                "title": "全商品兩件 66 折",
+                "actions": {
+                  "edit": true,
+                  "delete": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "10002",
+            "title": "新分類 1",
+            "actions": {
+              "add": true,
+              "edit": true,
+              "delete": false
+            },
+            "subCategories": [
+              {
+                "id": "10002-1",
+                "title": "全商品兩件 aa 折",
+                "actions": {
+                  "edit": true,
+                  "delete": true
+                }
+              },
+              {
+                "id": "10002-2",
+                "title": "全商品兩件 bb 折",
+                "actions": {
+                  "edit": true,
+                  "delete": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "10003",
+            "title": "新分類 2 (已有商品歸戶)",
+            "actions": {
+              "add": false,
+              "edit": true,
+              "delete": false
+            },
+            "subCategories": []
+          },
+          {
+            "id": "10004",
+            "title": "新分類 3",
+            "actions": {
+              "add": true,
+              "edit": true,
+              "delete": true
+            },
+            "subCategories": []
+          },
+          {
+            "id": "10005",
+            "title": "新分類 4",
+            "actions": {
+              "add": true,
+              "edit": true,
+              "delete": true
+            },
+            "subCategories": []
+          }
+        ],
+        "webservice": {
+          "urls": {
+            "listings": "https://api.bid.yahoo.com/api/booth/v1/iom/stores/Y2066952760/categories?scope=allWithQuantity",
+            "create": "https://api.bid.yahoo.com/api/config/v1/iom/store/categories",
+            "edit": "https://api.bid.yahoo.com/api/config/v1/iom/store/categories/{{categoryId}}",
+            "delete": "https://api.bid.yahoo.com/api/config/v1/iom/store/categories/{{categoryId}}",
+            "order": "https://api.bid.yahoo.com/api/config/v1/iom/store/categories/{{categoryId}}/reorder"
+          },
+          "credentials": "include",
+          "params": {
+            "ecid": "Y2066952760"
+          },
+          "headers": {
+            "Content-Type": "application/json",
+            "X-WSSID-Authorization": "O/blSMGGYJB"
+          },
+          "timeout": 10000
+        },
+        "l10n": {
+          "inputPlaceholder": "請輸入分類名稱",
+          "inputErrorMessage": "請輸入分類名稱"
+        }
+      }
+    </script>
+  </uni-category-manager>
+
+  <uni-toasts maxcount="6" autodismiss></uni-toasts>
+</div>
+
+<script type="module">
+await customElements.whenDefined('uni-category-manager');
+
+const trigger = document.querySelector('.demo-wrap button');
+const categoryManager = document.querySelector('uni-category-manager');
+const toasts = document.querySelector('uni-toasts');
+
+const handler = (evt) => {
+  const { type } = evt;
+
+  switch (type) {
+    case 'click': {
+      categoryManager.showModal();
+      break;
+    }
+
+    case 'uni-category-manager-error': {
+      const { detail = {} } = evt;
+      const message = detail.cause?.message || detail.message;
+
+      toasts.show(
+        message,
+        { stat: 'invalid' }
+      );
+      break;
+    }
+
+    case 'msc-dialogs-toggle': {
+      const dialog = evt.composedPath()[0];
+
+      if (dialog?.id === 'dialog-category-manager') {
+        // console.log(evt.detail);
+      }
+      break;
+    }
+  }
+};
+
+// events
+trigger.addEventListener('click', handler);
+categoryManager.addEventListener('uni-category-manager-error', handler);
+categoryManager.addEventListener('msc-dialogs-toggle', handler);
+</script>
+
+</body>
+
+</html>

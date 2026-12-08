@@ -1,0 +1,23 @@
+{
+  "name": "uni-category-manager",
+  "version": "1.0.0",
+  "description": "A Web Component built on the Uniopen Design Language that empowers users to organize and manage product categories intuitively. <uni-category-manager /> is a self-contained, standards-based Web Component designed to streamline two-tier category management for product organization. Built in alignment with the Uniopen Design Language, it provides an intuitive modal interface for creating, renaming, deleting, and reordering main and sub-categories—complete with native drag-and-drop sorting, edge auto-scrolling, and built-in RESTful API synchronization while enforcing item-assignment constraints out of the box.",
+  "keywords": [
+    "web"
+  ],
+  "homepage": "https://github.com/meistudioli/uni-category-manager#readme",
+  "bugs": {
+    "url": "https://github.com/meistudioli/uni-category-manager/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meistudioli/uni-category-manager.git"
+  },
+  "license": "MIT",
+  "author": "Paul Li",
+  "type": "commonjs",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }  
+}
